@@ -1,9 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
 *{
     margin: 0px;
     padding: 0;
     box-sizing: border-box;
 }
-
+body {
+    font-family: 'Poppins', sans-serif;/* Applied globally */
+    line-height: 1.6;
+    color: #5b3a2a; /* Consistent deep brown for readability */
+}      
+/* Remove "sans-serif" overrides from individual tags to keep Poppins consistent */
+.nav, .nav button, .cards h2, .bottext h2, .bottext1 h2, .menu-link {
+    font-family: 'Poppins', sans-serif !important;
+}
+#headers{
+    position: sticky;
+    top: 0;
+    z-index: 1000; /* Keeps it above other content */
+    background:transparent;
+}
 .social{
     width: 24px;   /* choose any size you want */
     height: 24px;
@@ -14,18 +30,28 @@
 #header1{
     display: flex;
     flex-direction: row;
-    background-color:#f5f5dc ;
-    font-family: sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    padding-top: 10px;
-    padding-left: 10px;
+    background-color:#f6f3ee;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px; /* The refined touch */
+    padding: 8px 20px;
+    justify-content: space-between;
     color: #6b4a3a;
+    align-items: center;
 }
 #header2{
     display: flex;
     flex-direction: row;
-    padding-bottom: 0.5rem;
+    backdrop-filter: blur(5px); /* Modern frosted effect */
+    padding: 10px 20px;
+    align-items: center;
+    justify-content: space-between;
+    /* The Frosted Glass Logic */
+    background-color: rgba(246, 243, 238, 0.2) !important;
+    
+    -webkit-backdrop-filter: blur(15px); /* Higher px = more 'opaque' frost */
+    backdrop-filter: blur(15px);
+
     
 }
 #header1,
@@ -41,36 +67,60 @@
     position: relative;
     z-index: 1;
 }
-.header2{
-    background-color: #cbb790;
-    
-}
 a {
     text-decoration: none; /*makes the links follow specified formatting instead of looking like links*/
     color: inherit;
 }
 .nav{
     color: #723e21;
-    font-weight: 700;
+    font-weight: 600;
     align-items: center;
     font-size: 16px;
-    font-family: sans-serif;
+    gap: 20px; /* Increased gap */
+    letter-spacing: 0.5px;
+    
+}
+.nav a, .nav p {
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.nav a:hover {
+    color: #f5f5dc;
 }
 .nav button{
-    color: #f5f5dc;
-    font-family: sans-serif;
-    font-size: 16px;
+    color: #723e21;
     font-weight: 700;
-    background-color: #a06b54;
-    border: none;
-    border-radius: 15px;
-    width: 8rem;
-    height: 2rem;
+    background-color: rgba(246, 243, 238, 0.8) ;
+    backdrop-filter: blur(4px);
+    border: 2px solid #723e21;
+    border-radius: 50px; /* Pill shape is more refined */
+    width: 9rem;
+    height: 2.4rem;
+    letter-spacing: 1px;
+    transition: 0.3s;
+    cursor: pointer;
+    margin-bottom: .5rem;
 }
-.logo{
-    padding-left: 10px;
-    width:70px;
-    height: 50px;
+.nav button:hover {
+    background-color:#723e21;
+    color:#f4dfca;
+    transform: translateY(-2px);
+}
+.logos{
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+.logos i{
+    font-size: 18px;            /* Refined, smaller size */
+    color: #5b3a2a;             /* Use your bakery's deep brown */
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.logos i:hover{
+    color: #c38c5e;             /* Subtle color change on hover */
+    transform: translateY(-3px); /* Lifts slightly like a premium site */
 }
 #home{
     background-image: url("images/bakeback.jfif");
@@ -87,11 +137,11 @@ a {
 .intro{
     background-color: #f4dfca;
     margin: 40px 60px;
-    padding: 40px 60px;
+    padding: 50px 60px;
     max-width: 460px;       /* controls the beige box width */
     text-align: center;     /* centers the text inside */
-    box-shadow: 0 8px 20px rgba(0,0,0,0.3); /* optional: nice shadow */
-    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(114, 62, 33, 0.2); /* Colored shadow */ /* optional: nice shadow */
+    border-radius: 30px;
 }
 .intro {
     color: #723e21;
@@ -116,6 +166,7 @@ a {
     position: relative;
     z-index: 2;      /* text ABOVE circle */
     margin: 20px 0px 20px 0px;
+    letter-spacing: -1px;
 }
 .section-line {
     width: 50%;
@@ -148,12 +199,12 @@ a {
   margin-right: auto;
   max-width: 900px;           /* keeps the paragraph from stretching too wide */
   color: #5b3a2a;             /* optional: match the brown from your design */
-  font-family: Georgia, "Times New Roman", serif; /* optional: serif like Canva */
-}
+  }
 /* bigger, bolder heading like  design */
 #page2 h1 {
   font-size: 48px;           
   font-weight: 700;
+  font-family: 'Poppins', sans-serif;
 }
 #page2 p {
   font-size: 16px;
@@ -176,19 +227,28 @@ a {
    
 }
 .cards > div{/*each individual card*/
-    width: 300px;/*make the same width*/
-    background-color: white;
+    width: 320px;/*make the same width*/
+    background-color: #cbb790; /* Default background */
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    border-radius: 15px;
-    box-shadow:  0 8px 20px rgba(0,0,0,0.15);
-   
+    border-radius: 20px;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
 }
 .cards h2{
     font-family: sans-serif;
     font-size: 16px;
 }
+
+/* Lift card on hover */
+.cards > div:hover {
+   /* Scale(1.05) makes it 5% larger; shadow makes it "lift" off the page */
+    transform: scale(1.05); 
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    z-index: 10; /* Ensures the card stays on top of its neighbors while popping out */
+}
+
 .bottext{
     background-color:#cbb790;
     color: #723e21;
@@ -201,32 +261,52 @@ a {
      color: #f5f5dc !important;
 }
 .bottext,.bottext1{
-    height: 140px;
-    padding: 10px;
+    height: auto;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 .bottext h2,
 .bottext1 h2 {
     margin: 0;
     font-size: 18px;
-    font-family: sans-serif;
+    font-weight: 600;
+    left: -0.5px;
 }
 
 button {
-    margin-top: 10px;
-    background-color: #a06b54;
-    border: none;
-    border-radius: 15px;
-    width:40%;
-    height:25%;
-    color:#f6f3ee;
-    font-size: 14px;
+    margin-top: 2rem 5rem;
+    background-color: #cbb790;
+    border: 2px solid #723e21;
+    border-radius: 30px;
+    width:fit fit-content;
+    text-transform: uppercase;
+    padding: 10px 25px;
+    height:auto;
+    color:#a06b54;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
     font-weight: 700;
     
 }
 
 .bottext1 button{
-    background-color:#cbb790;
+    background-color: #723e21;
+    color:#f5f5dc;
+    border:2px solid #f5f5dc;
+    cursor: pointer;
+    
+}
+.bottext1 button:hover{
+    background-color: #fff;
     color: #723e21;
+}
+button:hover{
+    cursor: pointer;
+    background-color: #723e21;
+    color: #fff;
 }
  /* if you only want paragraphs left but keep h2 as-is: */
 #page2 .bottext p,
@@ -274,6 +354,98 @@ button {
     transform: translateY(-12px) rotate(-45deg);
 }
 
+#page3{
+    /*background-image: url("images/promo.jfif");*/
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between; /* Creates equal spacing between the columns */
+    align-items: flex-start;  /* Ensures they all start at the top */
+    padding: 40px 20px;       /* Adds some breathing room around the edges */
+    gap: 30px;                /* Adds a specific gap between the columns */
+}
+.menu-link {
+    display: flex;
+    align-items: center;    /* Keeps arrow and text perfectly leveled */
+    text-decoration: none;  /* Removes the default underline */
+    color: #723e21;            /* Set your preferred text color */
+    font-family: sans-serif;
+    transition: 0.3s;
+}
+.menu-link i {
+    margin-right: 10px;     /* Space between arrow and text */
+    font-size: 0.7em;       /* Makes the arrow smaller and more refined */
+    color: #cc9966;         /* Gives the arrow a distinct color */
+}
+
+/* Hover effect to make it feel interactive */
+.menu-link:hover {
+    color: #cc9966;
+    transform: translateX(5px); /* Subtle slide to the right */
+}
+/* This targets just the arrow icon */
+#menu i::before {
+    margin-right: 12px;  /* Space between arrow and text */
+    font-size: 0.8em;    /* Makes the arrow slightly smaller/refined */
+    color: #cc9966;      /* Give the arrow a nice bakery-themed color */
+}
+
+
+#Latest {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+}
+.box{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;            /* Adds space between the image and the text */
+    margin-bottom: 20px;   /* Adds space between each post */
+}
+.box h1{
+    font-size: 1rem;
+}
+.box .pic {
+    width: 200px;          /* Set a specific width for your images */
+    max-height: 4rem;
+    max-width: 4rem;
+    border-radius: 8px;    /* Optional: rounds the corners slightly */
+    object-fit: cover;
+}
+#foot{
+    background-color: #f6f3ee;
+    color:#6b4a3a;
+    padding: 60px 20px;       /* Gives it that spacious, premium feel */
+    text-align: center;
+    }
+ .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.continent{
+    color: #6b4a3a;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 0.3em;    /* This gives it the "Bakerie" brand look */
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+.botlink{
+    display: flex;
+    align-content: space-between;
+    justify-content: center;
+    gap: 40px;                /* Spacing between the links */
+    margin-bottom: 40px;
+    
+}
+.botlink a:hover{
+    color:#333 ;
+}
+.copyright {
+    
+    font-size: 12px;
+    opacity: 0.8;
+}
 /* ---------------------- */
 /*  MOBILE RESPONSIVE   */
 /* ---------------------- */
@@ -364,5 +536,15 @@ button {
     button {
         width: 60%;
         height: 2.5rem;
+    }
+    #page3{
+        display:flex;
+        flex-direction: column;
+    }
+}
+@media (max-width: 600px) {
+    .botlink {
+        flex-direction: column; /* Stack links on phones */
+        gap: 15px;
     }
 }
